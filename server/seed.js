@@ -1,0 +1,3 @@
+import {MongoClient} from 'mongodb';import {init} from './app.js';
+const client=new MongoClient(process.env.MONGO_URL||'mongodb://127.0.0.1:27029');
+try{await client.connect();const db=client.db('roleboard_demo');await init(db);for(const [company,title,slug]of [['Silverleaf Demo','Junior Java Developer','java'],['Northstar Demo','Frontend Developer','frontend'],['Maple Demo','Graduate Software Developer','graduate']])await db.collection('roles').updateOne({url:`https://example.com/jobs/${slug}`},{$setOnInsert:{company,title,status:'saved',version:1,createdAt:new Date().toISOString(),history:[]}},{upsert:true});console.log('Synthetic demo roles ensured; existing progress preserved');}finally{await client.close();}
